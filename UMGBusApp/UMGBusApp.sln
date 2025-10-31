@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UMGBusApp", "UMGBusApp.csproj", "{CED51B6D-A420-4610-9777-928BE076FD50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UMGBusApp.UI", "..\UMGBusApp.UI\UMGBusApp.UI.csproj", "{672896A3-0CD0-45FA-B2F1-02803C9F8E09}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UMGBusApp.Logic", "..\UMGBusApp.Logic\UMGBusApp.Logic.csproj", "{7870247A-5B94-446F-BACD-0241FAA25213}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UMGBusApp.Data", "..\UMGBusApp.Data\UMGBusApp.Data.csproj", "{77D76EAF-FCD7-4170-848F-338993B42E9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UMGBusApp.Models", "..\UMGBusApp.Models\UMGBusApp.Models.csproj", "{E6FFEC84-1C88-45DC-8ACA-AFF1DFEA65C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CED51B6D-A420-4610-9777-928BE076FD50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CED51B6D-A420-4610-9777-928BE076FD50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CED51B6D-A420-4610-9777-928BE076FD50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CED51B6D-A420-4610-9777-928BE076FD50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{672896A3-0CD0-45FA-B2F1-02803C9F8E09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{672896A3-0CD0-45FA-B2F1-02803C9F8E09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{672896A3-0CD0-45FA-B2F1-02803C9F8E09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{672896A3-0CD0-45FA-B2F1-02803C9F8E09}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7870247A-5B94-446F-BACD-0241FAA25213}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7870247A-5B94-446F-BACD-0241FAA25213}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7870247A-5B94-446F-BACD-0241FAA25213}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7870247A-5B94-446F-BACD-0241FAA25213}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77D76EAF-FCD7-4170-848F-338993B42E9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77D76EAF-FCD7-4170-848F-338993B42E9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77D76EAF-FCD7-4170-848F-338993B42E9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77D76EAF-FCD7-4170-848F-338993B42E9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6FFEC84-1C88-45DC-8ACA-AFF1DFEA65C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6FFEC84-1C88-45DC-8ACA-AFF1DFEA65C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6FFEC84-1C88-45DC-8ACA-AFF1DFEA65C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6FFEC84-1C88-45DC-8ACA-AFF1DFEA65C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {89249277-AA06-4D11-8758-8B79BEC35A3A}
+	EndGlobalSection
+EndGlobal
