@@ -1,0 +1,7 @@
+Organización de Carpetas
+
+UMGBusApp/
+├── UMGBusApp.UI         ← Formularios (Windows Forms)
+├── UMGBusApp.Logic      ← Lógica de negocio
+├── UMGBusApp.Data       ← Acceso a base de datos (SQL Server)
+├── UMGBusApp.Models     ← Clases de entidades (Unidad, Conductor, etc.)
