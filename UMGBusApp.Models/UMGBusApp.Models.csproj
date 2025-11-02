@@ -48,9 +48,12 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Boleto.cs" />
     <Compile Include="Conductor.cs" />
+    <Compile Include="Ruta.cs" />
     <Compile Include="Unidad.cs" />
     <Compile Include="Usuario.cs" />
+    <Compile Include="Viaje.cs" />
     <Page Include="Themes\Generic.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

@@ -8,7 +8,7 @@ namespace UMGBusApp.UI
     public class FormDashboard : Form
     {
         private Panel panelHeader, panelSidebar, panelContenido;
-        private Button btnUnidades, btnConductores, btnRutas, btnReportes, btnConfiguracion, btnCerrarSesion, btnInicio;
+        private Button btnUnidades, btnConductores, btnRutas, btnViajes, btnBoletos, btnReportes, btnConfiguracion, btnCerrarSesion, btnInicio;
         private Label lblBienvenida, lblFechaHora;
         private Timer timerReloj;
         private string nombreUsuario;
@@ -190,8 +190,26 @@ namespace UMGBusApp.UI
             btnRutas = CrearBotonMenu("Gestión de Rutas", "🗺️", yPos);
             btnRutas.Click += (s, e) =>
             {
-                MessageBox.Show("Módulo de Rutas en desarrollo", "Información",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CambiarBotonActivo(btnRutas);
+                CargarModuloRutas();
+            };
+            yPos += 60;
+
+            // Botón Viajes
+            btnViajes = CrearBotonMenu("Gestión de Viajes", "🚍", yPos);
+            btnViajes.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnViajes);
+                CargarModuloViajes();
+            };
+            yPos += 60;
+
+            // Botón Boletos
+            btnBoletos = CrearBotonMenu("Gestión de Boletos", "🎫", yPos);
+            btnBoletos.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnBoletos);
+                CargarModuloBoletos();
             };
             yPos += 60;
 
@@ -216,7 +234,7 @@ namespace UMGBusApp.UI
             btnCerrarSesion = new Button
             {
                 Text = "   Cerrar Sesión",
-                Location = new Point(15, 620),
+                Location = new Point(15, 660),
                 Size = new Size(220, 50),
                 BackColor = Color.FromArgb(192, 57, 43),
                 ForeColor = Color.White,
@@ -554,6 +572,54 @@ namespace UMGBusApp.UI
             };
             panelContenido.Controls.Add(formConductores);
             formConductores.Show();
+        }
+
+        private void CargarModuloRutas()
+        {
+            panelContenido.Controls.Clear();
+
+            FormRutas formRutas = new FormRutas();
+            formRutas.TopLevel = false;
+            formRutas.FormBorderStyle = FormBorderStyle.None;
+            formRutas.Dock = DockStyle.Fill;
+            formRutas.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formRutas);
+            formRutas.Show();
+        }
+
+        private void CargarModuloViajes()
+        {
+            panelContenido.Controls.Clear();
+
+            FormViajes formViajes = new FormViajes();
+            formViajes.TopLevel = false;
+            formViajes.FormBorderStyle = FormBorderStyle.None;
+            formViajes.Dock = DockStyle.Fill;
+            formViajes.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formViajes);
+            formViajes.Show();
+        }
+
+        private void CargarModuloBoletos()
+        {
+            panelContenido.Controls.Clear();
+
+            FormBoletos formBoletos = new FormBoletos();
+            formBoletos.TopLevel = false;
+            formBoletos.FormBorderStyle = FormBorderStyle.None;
+            formBoletos.Dock = DockStyle.Fill;
+            formBoletos.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formBoletos);
+            formBoletos.Show();
         }
 
         private void IniciarReloj()
