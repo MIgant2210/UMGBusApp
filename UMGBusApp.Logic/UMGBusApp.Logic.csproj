@@ -48,9 +48,14 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BitacoraService.cs" />
     <Compile Include="BoletoService.cs" />
     <Compile Include="ConductorService.cs" />
+    <Compile Include="HorarioService.cs" />
+    <Compile Include="MantenimientoService.cs" />
+    <Compile Include="ParadaService.cs" />
     <Compile Include="RutaService.cs" />
+    <Compile Include="TarifaService.cs" />
     <Compile Include="UnidadService.cs" />
     <Compile Include="UsuarioService.cs" />
     <Compile Include="ViajeService.cs" />

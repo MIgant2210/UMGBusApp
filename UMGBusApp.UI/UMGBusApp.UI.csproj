@@ -68,6 +68,9 @@
     <Compile Include="FormBIenvenida.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormBitacora.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormBoletos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -77,13 +80,28 @@
     <Compile Include="FormDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormHorarios.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMantenimientos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormParadas.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormRutas.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormTarifas.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormUnidades.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormUsuarios.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormViajes.cs">

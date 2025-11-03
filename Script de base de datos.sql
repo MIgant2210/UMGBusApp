@@ -105,3 +105,6 @@ CREATE TABLE Bitacora (
 
 INSERT INTO Usuarios (Usuario, Clave, Rol)
 VALUES ('admin', 'admin123', 'Administrador');
+
+ALTER TABLE Bitacora ADD Tabla NVARCHAR(50);
+ALTER TABLE Bitacora ADD Descripcion NVARCHAR(255);

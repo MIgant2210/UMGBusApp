@@ -16,13 +16,14 @@ namespace UMGBusApp.UI
 {
     public class FormBoletos : Form
     {
-        private ComboBox cmbViaje, cmbEstado;
+        private ComboBox cmbViaje, cmbEstado, cmbTipoPasajero;
         private TextBox txtPasajero, txtTarifa, txtAsiento, txtDPI;
         private DateTimePicker dtpFechaHora;
         private Button btnGuardar, btnPDF, btnLimpiar, btnVolver;
         private DataGridView dgvBoletos;
         private BoletoService service = new BoletoService();
         private ViajeService viajeService = new ViajeService();
+        private TarifaService tarifaService = new TarifaService();
         private Panel panelForm, panelHeader, panelGrid;
         private Label lblContador;
         public event EventHandler VolverAlInicio;
@@ -182,6 +183,30 @@ namespace UMGBusApp.UI
             };
             panelForm.Controls.Add(cmbViaje);
             yPos += spacing + 10;
+
+            // Tipo de Pasajero
+            Label lblTipoPasajero = new Label
+            {
+                Text = "TIPO DE PASAJERO",
+                Font = new Drawing.Font("Segoe UI", 8, Drawing.FontStyle.Bold),
+                ForeColor = Color.FromArgb(100, 100, 100),
+                Location = new Point(25, yPos),
+                Size = new Size(370, 15)
+            };
+            panelForm.Controls.Add(lblTipoPasajero);
+
+            cmbTipoPasajero = new ComboBox
+            {
+                Location = new Point(25, yPos + 18),
+                Width = 370,
+                Height = 35,
+                Font = new Drawing.Font("Segoe UI", 11),
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(250, 251, 252)
+            };
+            panelForm.Controls.Add(cmbTipoPasajero);
+            yPos += spacing;
 
             // Nombre del Pasajero
             txtPasajero = CrearCampoTexto("NOMBRE DEL PASAJERO", yPos, "Ej: Juan Pérez García");
@@ -445,14 +470,32 @@ namespace UMGBusApp.UI
         {
             try
             {
+                // Cargar viajes
                 var viajes = viajeService.ObtenerTodos();
                 cmbViaje.DisplayMember = "IdViaje";
                 cmbViaje.ValueMember = "IdViaje";
                 cmbViaje.DataSource = viajes;
+
+                // Cargar tipos de pasajero
+                var tarifas = tarifaService.ObtenerTodos();
+                cmbTipoPasajero.DataSource = tarifas;
+                cmbTipoPasajero.DisplayMember = "TipoPasajero";
+                cmbTipoPasajero.ValueMember = "Precio";
+
+                // Evento para actualizar tarifa
+                cmbTipoPasajero.SelectedIndexChanged += (s, e) =>
+                {
+                    if (cmbTipoPasajero.SelectedValue != null)
+                    {
+                        txtTarifa.Text = cmbTipoPasajero.SelectedValue.ToString();
+                        txtTarifa.ForeColor = Color.Black;
+                        txtTarifa.BackColor = Color.White;
+                    }
+                };
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al cargar viajes: {ex.Message}", "Error",
+                MessageBox.Show($"Error al cargar datos: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -570,7 +613,7 @@ namespace UMGBusApp.UI
                 PdfPTable lineaTop = new PdfPTable(1);
                 lineaTop.WidthPercentage = 100;
                 PdfPCell cellLinea = new PdfPCell();
-                cellLinea.Border = PdfRectangle.BOTTOM_BORDER; // Usando el alias PdfRectangle
+                cellLinea.Border = PdfRectangle.BOTTOM_BORDER;
                 cellLinea.BorderColorBottom = colorAccento;
                 cellLinea.BorderWidthBottom = 2f;
                 cellLinea.FixedHeight = 10f;
@@ -599,7 +642,7 @@ namespace UMGBusApp.UI
                 PdfPTable lineaBottom = new PdfPTable(1);
                 lineaBottom.WidthPercentage = 100;
                 PdfPCell cellLineaBottom = new PdfPCell();
-                cellLineaBottom.Border = PdfRectangle.TOP_BORDER; // Usando el alias PdfRectangle
+                cellLineaBottom.Border = PdfRectangle.TOP_BORDER;
                 cellLineaBottom.BorderColorTop = colorAccento;
                 cellLineaBottom.BorderWidthTop = 2f;
                 cellLineaBottom.FixedHeight = 10f;
@@ -637,13 +680,13 @@ namespace UMGBusApp.UI
             PdfFont fuenteLabel, PdfFont fuenteValor)
         {
             PdfPCell cellLabel = new PdfPCell(new Phrase(label, fuenteLabel));
-            cellLabel.Border = PdfRectangle.NO_BORDER; // Usando el alias PdfRectangle
+            cellLabel.Border = PdfRectangle.NO_BORDER;
             cellLabel.PaddingBottom = 8f;
             cellLabel.PaddingTop = 8f;
             tabla.AddCell(cellLabel);
 
             PdfPCell cellValor = new PdfPCell(new Phrase(valor, fuenteValor));
-            cellValor.Border = PdfRectangle.NO_BORDER; // Usando el alias PdfRectangle
+            cellValor.Border = PdfRectangle.NO_BORDER;
             cellValor.PaddingBottom = 8f;
             cellValor.PaddingTop = 8f;
             tabla.AddCell(cellValor);
@@ -652,6 +695,7 @@ namespace UMGBusApp.UI
         private void LimpiarFormulario()
         {
             if (cmbViaje.Items.Count > 0) cmbViaje.SelectedIndex = 0;
+            if (cmbTipoPasajero.Items.Count > 0) cmbTipoPasajero.SelectedIndex = 0;
 
             txtPasajero.Text = txtPasajero.Tag.ToString();
             txtPasajero.ForeColor = Color.Gray;

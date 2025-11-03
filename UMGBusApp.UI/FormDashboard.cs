@@ -8,7 +8,9 @@ namespace UMGBusApp.UI
     public class FormDashboard : Form
     {
         private Panel panelHeader, panelSidebar, panelContenido;
-        private Button btnUnidades, btnConductores, btnRutas, btnViajes, btnBoletos, btnReportes, btnConfiguracion, btnCerrarSesion, btnInicio;
+        private Button btnUnidades, btnConductores, btnRutas, btnViajes, btnBoletos, btnUsuarios,
+                      btnMantenimientos, btnBitacora, btnHorarios, btnParadas, btnTarifas,
+                      btnReportes, btnConfiguracion, btnCerrarSesion, btnInicio;
         private Label lblBienvenida, lblFechaHora;
         private Timer timerReloj;
         private string nombreUsuario;
@@ -210,6 +212,60 @@ namespace UMGBusApp.UI
             {
                 CambiarBotonActivo(btnBoletos);
                 CargarModuloBoletos();
+            };
+            yPos += 60;
+
+            // Botón Usuarios
+            btnUsuarios = CrearBotonMenu("Gestión de Usuarios", "👤", yPos);
+            btnUsuarios.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnUsuarios);
+                CargarModuloUsuarios();
+            };
+            yPos += 60;
+
+            // Botón Mantenimientos
+            btnMantenimientos = CrearBotonMenu("Mantenimientos", "🔧", yPos);
+            btnMantenimientos.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnMantenimientos);
+                CargarModuloMantenimientos();
+            };
+            yPos += 60;
+
+            // Botón Bitácora
+            btnBitacora = CrearBotonMenu("Bitácora", "📋", yPos);
+            btnBitacora.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnBitacora);
+                CargarModuloBitacora();
+            };
+            yPos += 60;
+
+            // Botón Horarios
+            btnHorarios = CrearBotonMenu("Horarios", "⏰", yPos);
+            btnHorarios.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnHorarios);
+                CargarModuloHorarios();
+            };
+            yPos += 60;
+
+            // Botón Paradas
+            btnParadas = CrearBotonMenu("Paradas", "📍", yPos);
+            btnParadas.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnParadas);
+                CargarModuloParadas();
+            };
+            yPos += 60;
+
+            // Botón Tarifas
+            btnTarifas = CrearBotonMenu("Tarifas", "💰", yPos);
+            btnTarifas.Click += (s, e) =>
+            {
+                CambiarBotonActivo(btnTarifas);
+                CargarModuloTarifas();
             };
             yPos += 60;
 
@@ -620,6 +676,102 @@ namespace UMGBusApp.UI
             };
             panelContenido.Controls.Add(formBoletos);
             formBoletos.Show();
+        }
+
+        private void CargarModuloUsuarios()
+        {
+            panelContenido.Controls.Clear();
+
+            FormUsuarios formUsuarios = new FormUsuarios();
+            formUsuarios.TopLevel = false;
+            formUsuarios.FormBorderStyle = FormBorderStyle.None;
+            formUsuarios.Dock = DockStyle.Fill;
+            formUsuarios.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formUsuarios);
+            formUsuarios.Show();
+        }
+
+        private void CargarModuloMantenimientos()
+        {
+            panelContenido.Controls.Clear();
+
+            FormMantenimientos formMantenimientos = new FormMantenimientos();
+            formMantenimientos.TopLevel = false;
+            formMantenimientos.FormBorderStyle = FormBorderStyle.None;
+            formMantenimientos.Dock = DockStyle.Fill;
+            formMantenimientos.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formMantenimientos);
+            formMantenimientos.Show();
+        }
+
+        private void CargarModuloBitacora()
+        {
+            panelContenido.Controls.Clear();
+
+            FormBitacora formBitacora = new FormBitacora();
+            formBitacora.TopLevel = false;
+            formBitacora.FormBorderStyle = FormBorderStyle.None;
+            formBitacora.Dock = DockStyle.Fill;
+            formBitacora.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formBitacora);
+            formBitacora.Show();
+        }
+
+        private void CargarModuloHorarios()
+        {
+            panelContenido.Controls.Clear();
+
+            FormHorarios formHorarios = new FormHorarios();
+            formHorarios.TopLevel = false;
+            formHorarios.FormBorderStyle = FormBorderStyle.None;
+            formHorarios.Dock = DockStyle.Fill;
+            formHorarios.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formHorarios);
+            formHorarios.Show();
+        }
+
+        private void CargarModuloParadas()
+        {
+            panelContenido.Controls.Clear();
+
+            FormParadas formParadas = new FormParadas();
+            formParadas.TopLevel = false;
+            formParadas.FormBorderStyle = FormBorderStyle.None;
+            formParadas.Dock = DockStyle.Fill;
+            formParadas.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formParadas);
+            formParadas.Show();
+        }
+
+        private void CargarModuloTarifas()
+        {
+            panelContenido.Controls.Clear();
+
+            FormTarifas formTarifas = new FormTarifas();
+            formTarifas.TopLevel = false;
+            formTarifas.FormBorderStyle = FormBorderStyle.None;
+            formTarifas.Dock = DockStyle.Fill;
+            formTarifas.VolverAlInicio += (s, e) => {
+                CambiarBotonActivo(btnInicio);
+                MostrarInicio();
+            };
+            panelContenido.Controls.Add(formTarifas);
+            formTarifas.Show();
         }
 
         private void IniciarReloj()
